@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Halaman Bantuan DANA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dana: '#0081ff',
+                        'dana-terang': '#3399ff',
+                        'dana-gelap': '#0066cc',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                    },
+                    screens: {
+                        'xs': '320px',
+                        'sm': '375px',
+                        'md': '414px',
+                        'lg': '480px',
+                    },
+                    spacing: {
+                        'safe-top': 'env(safe-area-inset-top, 1rem)',
+                        'safe-bottom': 'env(safe-area-inset-bottom, 1rem)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* Efek 3D Umum */
+            .perspective {
+                perspective: 1200px;
+            }
+            .preserve-3d {
+                transform-style: preserve-3d;
+            }
+            .rotate-x-2 {
+                transform: rotateX(2deg);
+            }
+            .rotate-x--2 {
+                transform: rotateX(-2deg);
+            }
+            .shadow-3d {
+                box-shadow: 
+                    0 10px 25px rgba(0, 0, 0, 0.1),
+                    0 3px 10px rgba(0, 0, 0, 0.05),
+                    inset 0 -2px 5px rgba(0, 0, 0, 0.03);
+            }
+            .shadow-3d-hover {
+                box-shadow: 
+                    0 15px 35px rgba(0, 129, 255, 0.2),
+                    0 5px 15px rgba(0, 0, 0, 0.08),
+                    inset 0 -2px 5px rgba(255, 255, 255, 0.15);
+            }
+            .btn-3d {
+                transform: translateZ(8px);
+            }
+            .btn-3d-pressed {
+                transform: translateZ(2px) scale(0.98);
+                box-shadow: 
+                    0 5px 15px rgba(0, 0, 0, 0.1),
+                    inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            /* Banner */
+            .banner-item {
+                @apply absolute inset-0 w-full h-full opacity-0 transition-all duration-700 ease-out rounded-xl overflow-hidden preserve-3d;
+                transform: translateZ(0) scale(0.95);
+                filter: brightness(0.9);
+            }
+            .banner-item.active {
+                @apply opacity-100;
+                transform: translateZ(10px) scale(1);
+                filter: brightness(1);
+            }
+            .kontainer-banner {
+                aspect-ratio: 16/9;
+                max-height: 180px;
+                min-height: 140px;
+                @apply relative perspective;
+            }
+
+            /* Tombol Pilihan */
+            .btn-pilihan {
+                @apply w-full bg-gradient-to-br from-dana via-dana-terang to-dana-gelap text-white py-3 sm:py-4 px-4 rounded-xl mb-4 flex items-center cursor-pointer relative overflow-hidden shadow-3d transition-all duration-300 preserve-3d btn-3d;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .btn-pilihan:hover {
+                @apply shadow-3d-hover;
+                transform: translateZ(12px) translateY(-2px);
+            }
+            .btn-pilihan:active {
+                @apply btn-3d-pressed;
+            }
+            .radio-dot {
+                @apply w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-white/80 mr-3 flex-shrink-0 bg-white/20 backdrop-blur-sm transition-all duration-300 z-10;
+                box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+            }
+            .radio-dot.terpilih {
+                @apply bg-white border-white scale-110;
+                box-shadow: 
+                    0 0 12px rgba(255, 255, 255, 0.6),
+                    inset 0 2px 4px rgba(0, 129, 255, 0.4);
+            }
+            input[type="radio"] {
+                @apply absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0 p-0;
+            }
+
+            /* Layar Utama */
+            .layar-3d {
+                transform: rotateX(2deg) translateZ(5px);
+                transform-origin: center top;
+                box-shadow: 
+                    0 20px 60px rgba(0, 0, 0, 0.12),
+                    0 8px 25px rgba(0, 0, 0, 0.08),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.6);
+            }
+            .safe-top {
+                padding-top: env(safe-area-inset-top, 1rem);
+            }
+            .safe-bottom {
+                padding-bottom: env(safe-area-inset-bottom, 1rem);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 min-h-screen font-sans antialiased m-0 p-4 perspective">
+    <!-- Kontainer Utama - Tampilan Layar 3D -->
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen relative overflow-hidden safe-top safe-bottom preserve-3d layar-3d rounded-3xl">
+        <!-- Header -->
+        <div class="bg-gradient-to-br from-dana via-dana-terang to-dana-gelap pt-4 pb-4 px-5 preserve-3d rotate-x--2">
+            <div class="flex items-center mb-4">
+                <img src="d.jpeg" alt="Logo DANA" class="h-8 sm:h-9 mr-3 drop-shadow-md">
+                <h1 class="text-white text-xl sm:text-2xl font-bold tracking-tight drop-shadow-sm">DANA</h1>
+            </div>
+
+            <!-- Banner Slider 3D -->
+            <div class="kontainer-banner mb-5">
+                <div class="banner-item active" id="banner1">
+                    <img src="e.jpg" alt="DANA Gratis Saldo" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+                <div class="banner-item" id="banner2">
+                    <img src="y.jpg" alt="DANA Cicil" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+                <div class="banner-item" id="banner3">
+                    <img src="s.jpg" alt="Pemulihan Akun DANA" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+                <div class="banner-item" id="banner4">
+                    <img src="o.jpg" alt="Buka Blokir Akun DANA" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="px-5 preserve-3d rotate-x-1">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 shadow-3d border border-blue-50">
+                <h2 class="text-center text-dana font-bold text-lg sm:text-xl mb-5 drop-shadow-sm">Pilih Sesuai Kendala Anda</h2>
+
+                <!-- Pilihan Masalah -->
+                <label class="btn-pilihan">
+                    <span class="radio-dot"></span>
+                    <span class="font-semibold text-base sm:text-lg tracking-wide">Pemulihan Akun</span>
+                    <input type="radio" name="masalah" value="pemulihan">
+                </label>
+
+                <label class="btn-pilihan">
+                    <span class="radio-dot"></span>
+                    <span class="font-semibold text-base sm:text-lg tracking-wide">DANA Cicil</span>
+                    <input type="radio" name="masalah" value="cicil">
+                </label>
+
+                <label class="btn-pilihan">
+                    <span class="radio-dot"></span>
+                    <span class="font-semibold text-base sm:text-lg tracking-wide">Akun Dibekukan</span>
+                    <input type="radio" name="masalah" value="bekukan">
+                </label>
+
+                <!-- Logo TikTok -->
+                <div class="flex justify-center my-6">
+                    <img src="ty.png" alt="TikTok" class="h-7 sm:h-8 w-auto opacity-90 drop-shadow-sm">
+                </div>
+
+                <!-- Tombol Lanjutkan -->
+                <button id="btnLanjutkan" class="w-full bg-gradient-to-br from-dana via-dana-terang to-dana-gelap hover:from-dana-terang hover:to-dana text-white font-bold py-4 sm:py-4.5 rounded-xl text-base sm:text-lg shadow-3d hover:shadow-3d-hover active:btn-3d-pressed transition-all duration-300 preserve-3d transform translateZ(10px) border border-white/20">
+                    LANJUTKAN
+                </button>
+            </div>
+            
+            <!-- Ruang bawah -->
+            <div class="h-8"></div>
+        </div>
+    </div>
+
+    <script>
+        let pilihanTerpilih = "";
+
+        // Banner otomatis dengan efek transisi 3D
+        let bannerIndex = 0;
+        const banners = document.querySelectorAll('.banner-item');
+        const totalBanner = banners.length;
+
+        function gantiBanner() {
+            banners.forEach(banner => banner.classList.remove('active'));
+            bannerIndex = (bannerIndex + 1) % totalBanner;
+            banners[bannerIndex].classList.add('active');
+        }
+        setInterval(gantiBanner, 3500);
+
+        // Logika pilihan dengan efek visual
+        const radioButtons = document.querySelectorAll('input[name="masalah"]');
+        const radioDots = document.querySelectorAll('.radio-dot');
+        const pilihanTombol = document.querySelectorAll('.btn-pilihan');
+
+        radioButtons.forEach((radio, indeks) => {
+            radio.addEventListener('change', function() {
+                // Reset semua tampilan
+                radioDots.forEach(dot => dot.classList.remove('terpilih'));
+                pilihanTombol.forEach(tombol => tombol.style.transform = 'translateZ(8px)');
+
+                // Aktifkan yang dipilih
+                if (this.checked) {
+                    radioDots[indeks].classList.add('terpilih');
+                    pilihanTombol[indeks].style.transform = 'translateZ(14px) scale(1.01)';
+                    pilihanTerpilih = this.value;
+                }
+            });
+        });
+
+        // Aksi tombol lanjutkan
+        document.getElementById('btnLanjutkan').addEventListener('click', function() {
+            if (!pilihanTerpilih) {
+                alert("⚠️ Silakan pilih salah satu kendala terlebih dahulu!");
+                return;
+            }
+            alert("✅ Berhasil");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>
